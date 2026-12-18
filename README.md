@@ -1,6 +1,6 @@
 # Video Style — Library Style Video
 
-Library style video dan cara bikinnya pakai Muse, supaya gampang generate ulang. Koleksi: Podcast Style, Peta style @nanbe.tips, dan Style Dongeng.
+Library style video dan cara bikinnya pakai Muse, supaya gampang generate ulang. Koleksi: Podcast Style, Peta style @nanbe.tips, Style Dongeng, dan Diorama Clay 3D Mesin Uang.
 
 **Live site:** https://dwijokosusilo777-ai.github.io/video-style/
 
@@ -42,3 +42,7 @@ Pop-Up Fairy Tales World (@WorldPopUpFairyTales), bukan made-for-kids, narasi En
 ## Cek live Instagram + Threads @nanbe.tips
 
 24 Reel IG terakhir: 20 template photorealistic cat-host, 2 scene typography avatar saja (petir 3.566 views, wajan 63K outlier), 1 proof footage, 1 drakor hook. Tidak ada carousel/webtoon/Dahlia/paper-art di 24 terakhir. Durasi Reel tidak tampil di web saat dicek. Threads 24 post terakhir: 23 quote+tip teks pendek batch terjadwal, 1 original, engagement sendiri hampir nol.
+
+## Koleksi: Diorama Clay 3D Mesin Uang
+
+Style baru dari Threads @haventdiary (https://www.threads.com/@haventdiary/post/DhDzWvaE7p4, video kredit povuang), nama usulan library kita. Dugaan AI-generated dari hasil akhir, bukan terbukti. Ciri: vertikal 9:16 ±50 detik, satu diorama clay/Pixar terang, pasangan chibi di sisi mesin sortir uang, papan judul formula angka 1 ATAP 2 GAJI 3 REKENING, corong 12 JT, tiga tabung kaca berlabel persen, koin emas mengalir terus, kamera virtual push-in/pan/tilt, subtitle bakar Indonesia frasa per frasa, VO cepat, hook formula angka, ending reframe + CTA diskusi malam ini + slogan loop. Cara bikin pakai Muse: generate keyframe diorama terkunci (QC teks label dulu), animasi image-to-video atau code motion koin/kamera, VO + subtitle sinkron, QC per frame teks label tidak tertutup. Cheat sheet: "Buat pakai Diorama Clay 3D Mesin Uang, topiknya ...".

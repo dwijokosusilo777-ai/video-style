@@ -41,7 +41,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:24px;color:v
 </style></head><body><div class="wrap">
 <header><div class="kick">Shortform Clips · Style Reference</div>
 <h1>Video <em>style</em></h1>
-<p class="lead">Library style video dan cara bikinnya pakai Muse — dikumpulkan supaya gampang generate ulang. Tiap koleksi berisi aturan terkunci, contoh nyata, dan resep produksinya. Koleksi saat ini: <b>Podcast Style</b>, <b>Peta style @nanbe.tips</b>, dan <b>Style Dongeng</b>.</p>
+<p class="lead">Library style video dan cara bikinnya pakai Muse — dikumpulkan supaya gampang generate ulang. Tiap koleksi berisi aturan terkunci, contoh nyata, dan resep produksinya. Koleksi saat ini: <b>Podcast Style</b>, <b>Peta style @nanbe.tips</b>, <b>Style Dongeng</b>, dan <b>Diorama Clay 3D Mesin Uang</b>.</p>
 <p><span class="tag">Voice-first</span><span class="tag">No small subtitles</span><span class="tag">RVM cutout</span><span class="tag">Cinetic per segment</span><span class="tag">−14 LUFS</span></p></header>
 
 <h2 id="cheat-sheet">Cheat sheet <em>instruksi</em></h2>
@@ -56,6 +56,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:24px;color:v
 <tr><td>“Buat pakai <b>carousel edukasi / webtoon long-form</b>, topiknya …”</td><td>Resep masing-masing di peta style.</td></tr>
 <tr><td>“Buat pakai <b>pop-up fine-art dongeng</b>, ceritanya …”</td><td>Gaya Rapunzel yang sudah publish, narasi English untuk auto-dub, teks bakar minimal, QC per-frame, verdict Joko sebelum upload.</td></tr>
 <tr><td>“Buat pakai <b>framelab dongeng</b>, ceritanya …”</td><td>Antique collage stop-motion, karakter dan objek bergerak, parallax + lipatan kumal; Cinderella v7 masih menunggu verdict.</td></tr>
+<tr><td>“Buat pakai <b>Diorama Clay 3D Mesin Uang</b>, topiknya …”</td><td>Satu diorama clay/Pixar terang vertikal ±50 detik, pasangan chibi di mesin sortir uang, papan formula angka, corong + tabung kaca berlabel persen, koin emas mengalir, subtitle bakar frasa per frasa, ending reframe + CTA diskusi + slogan loop.</td></tr>
 <tr><td>“Pakai <b>repo …</b> dari katalog”</td><td>Cek statusnya dulu di katalog A–D: teruji, sebagian, atau parkir/ditolak. Repo eksternal baru tidak dijalankan tanpa izin eksplisit Joko setelah peringatan risiko.</td></tr></table>
 <div class="rule red"><b>Yang jangan dipakai lagi:</b> paper-art/duel diorama versi boneka — ditolak (“karakternya masih boneka”). Dahlia painterly dan explainer insert — eksperimen, belum jadi jalur produksi. Papercraft tilt-shift dan Three.js dongeng — sampel perbandingan, verdict pending, jangan ganti pipeline utama.</div>
 <div class="rule"><b>Aturan yang selalu ikut:</b> label AI di media sintetis, kredit footage di layar/deskripsi, QC internal bukan pengganti verdict Joko untuk format baru dan dongeng, dan untuk @nanbe.tips keputusan posting lewat Gemini di Command Center.</div>
@@ -89,13 +90,14 @@ var STYLES=[
 {name:"Dongeng · Pop-up fine-art",status:"Aktif · Rapunzel published",lat:50,lon:10,recipe:"Buku pop-up lukisan fine-art, lapisan kertas berdiri di engsel satu-satu perlahan, tanpa crossfade. Narasi English untuk auto-dub, badge negara + bendera. Rapunzel 9:12 live.",yt:"-JUZTwRIUbU",img:"assets/dongeng-rapunzel.jpg",link:"#dongeng"},
 {name:"Dongeng · Framelab antique collage",status:"Cinderella v7 menunggu verdict",lat:46,lon:2,recipe:"Kolase botanical buku antik vintage, potongan cut-out bergerak stop-motion: karakter dan objek bergerak, bukan kamera saja. Parallax + lipatan kumal ditegaskan, teks bakar minimal.",img:"assets/dongeng-framelab.jpg",link:"#dongeng"},
 {name:"Dongeng · Papercraft tilt-shift",status:"Eksperimen · verdict pending",lat:-8,lon:112,recipe:"Karakter realistis di dalam set papercraft tilt-shift. Sampel Rapunzel 7,17 dtk landscape + portrait. Jangan ganti pipeline utama sebelum Joko menilai.",img:"assets/dongeng-papercraft.png",link:"#dongeng"},
+{name:"Diorama Clay 3D Mesin Uang",status:"Referensi Threads · dugaan AI-generated",lat:-6,lon:107,recipe:"Vertikal 9:16 ±50 dtk, satu diorama clay/Pixar terang, pasangan chibi di mesin sortir uang, papan 1 ATAP 2 GAJI 3 REKENING, corong 12 JT, tiga tabung kaca berlabel persen, koin emas mengalir, kamera push-in/pan/tilt, subtitle bakar frasa per frasa.",img:"assets/sample-contact.jpg",link:"#diorama-clay"},
 {name:"Dongeng · Three.js true-3D pop-up",status:"Sampel perbandingan",lat:37,lon:-122,recipe:"Pop-up 3D beneran di Three.js, sampel 12 dtk render ±10 menit, episode 9 menit estimasi 7–8 jam. Lipatan kurang kumal dibanding framelab.",img:"assets/dongeng-threejs.jpg",link:"#dongeng"}
 ];
 var card=document.getElementById('globeCard'),list=document.getElementById('globeList'),cv=document.getElementById('globe');
 var current=0;
 function show(i){current=i;var s=STYLES[i];
 var media=s.yt?'<div class="frame"><iframe src="https://www.youtube.com/embed/'+s.yt+'" title="'+s.name+'" allowfullscreen loading="lazy"></iframe></div>':'<img src="'+s.img+'" alt="'+s.name+'">';
-card.innerHTML=media+'<h3>'+s.name+'</h3><p><span class="tag">'+s.status+'</span></p><p class="mut">'+s.recipe+'</p>'+(s.link?'<p><a href="'+s.link+'">Buka katalog lengkap</a></p>':'');
+card.innerHTML=media+'<h3>'+s.name+'</h3><p><span class="tag">'+s.status+'</span></p><p class="mut">'+s.recipe+'</p>'+(s.link?'<p><a href="'+s.link+'">Buka bagian lengkap</a></p>':'');
 Array.prototype.forEach.call(list.children,function(b,j){b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i?'true':'false');});}
 STYLES.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=s.name;b.onclick=function(){show(i);};list.appendChild(b);});
 show(0);
@@ -267,6 +269,21 @@ if(best)show(best.i);});
 <p class="mut">Engagement post sendiri di Threads hampir nol pada 24 post ini. Jadi yang jalan di Threads saat ini adalah distribusi teks terjadwal, bukan style video.</p>
 <div class="rule"><b>Kesimpulan buat generate ulang:</b> kalau mau meniru yang sedang tayang di @nanbe.tips, resepnya style 1 template photorealistic cat-host. Scene typography avatar saja layak dicatat karena wajan 63K adalah outlier. Carousel/webtoon/Dahlia/paper-art jangan dianggap format Reel aktif.</div>
 
+<h2 id="diorama-clay">Koleksi: Diorama Clay 3D <em>Mesin Uang</em></h2>
+<p class="lead">Style baru dari Threads <a href="https://www.threads.com/@haventdiary/post/DhDzWvaE7p4">@haventdiary</a> (video kredit povuang), ditambahkan 18 Des 2026 atas instruksi Joko. Nama <b>Diorama Clay 3D Mesin Uang</b> adalah nama usulan library kita. <b>Status jujur: dugaan AI-generated dari hasil akhir, bukan terbukti</b> — resep pembuat aslinya tidak diungkap, jadi cara bikin di bawah adalah bongkaran visual + jalur generate ulang pakai Muse.</p>
+<div class="grid">
+<div class="card"><h3>Ciri visual terkunci</h3><p>Vertikal <b>9:16, ±50 detik</b>. Satu diorama clay/Pixar terang yang tidak ganti set: pasangan chibi berdiri di sisi <b>mesin sortir uang</b>. Di atasnya papan judul formula angka <b>1 ATAP · 2 GAJI · 3 REKENING</b>, corong berlabel <b>12 JT</b>, dan <b>tiga tabung kaca berlabel persen</b> sebagai wadah alokasi. <b>Koin emas mengalir terus</b> sepanjang video sebagai gerak ambien utama.</p></div>
+<div class="card"><h3>Kamera, teks, suara</h3><p>Kamera virtual <b>push-in, pan, dan tilt</b> mengelilingi diorama yang sama — bukan potong ke set baru. Subtitle bakar Indonesia <b>frasa per frasa</b> mengikuti VO cepat. Hook-nya formula angka di papan judul, jadi penonton langsung dapat kerangkanya di detik pertama.</p></div>
+<div class="card"><h3>Struktur naskah</h3><p>Hook formula angka → penjelasan alokasi lewat corong dan tabung persen → <b>ending reframe</b> (mengubah cara pandang soal uangnya) → <b>CTA diskusi malam ini</b> → <b>slogan loop</b> yang menyambung balik ke hook supaya enak diulang.</p></div>
+</div>
+<h3>Cara bikin pakai Muse</h3>
+<table><tr><th>Langkah</th><th>Caranya</th></tr>
+<tr><td>1 · Keyframe diorama terkunci</td><td>Generate satu keyframe diorama clay/Pixar terang 9:16: pasangan chibi, mesin sortir uang, papan formula angka, corong berlabel nominal, tiga tabung kaca berlabel persen. Semua teks label harus sudah benar ejaan dan angkanya di keyframe — ini yang paling sering rusak, jadi QC label dulu sebelum animasi.</td></tr>
+<tr><td>2 · Animasi</td><td>Dua jalur: image-to-video dari keyframe terkunci (jaga identitas pasangan dan label tetap stabil), atau code motion untuk koin emas mengalir + kamera virtual push-in/pan/tilt di atas keyframe. Koin mengalir terus, kamera tidak pernah diam total.</td></tr>
+<tr><td>3 · Suara + subtitle</td><td>VO Indonesia cepat, naskah mengikuti struktur hook formula → alokasi → reframe → CTA diskusi malam ini → slogan loop. Subtitle bakar frasa per frasa, sinkron kata yang diucapkan, tidak menutupi papan judul dan label tabung.</td></tr>
+<tr><td>4 · QC sebelum tampil</td><td>Per frame: teks label (papan formula, corong, persen tabung) terbaca dan <b>tidak tertutup</b> subtitle/koin/kamera, wajah pasangan tidak tertutup, koin mengalir tanpa putus, slogan akhir menyambung ke hook. Label AI content di media sintetis.</td></tr></table>
+<div class="rule"><b>Kalimat instruksi:</b> “Buat pakai <b>Diorama Clay 3D Mesin Uang</b>, topiknya …” — nominal corong, formula papan, dan persen tabung diganti sesuai topik, set dioramanya tetap satu.</div>
+
 <h2 id="katalog">Katalog repo GitHub &amp; referensi <em>Threads</em></h2>
 <p class="lead">Repo dan referensi kreator yang sering dibagikan Joko ke chat ini, dikumpulkan supaya instruksi berikutnya cukup sebut namanya. Status dibaca dari catatan produksi kita per 18 Des 2026: <b>terpasang + teruji</b> berarti sudah jalan di mesin ini, <b>belum teruji</b> berarti baru dibaca/diclone, <b>ditolak/parkir</b> berarti sudah diputuskan tidak dipakai.</p>
 <p class="mut"><b>Aturan pakai:</b> repo eksternal baru tidak diinstall/dijalankan tanpa izin eksplisit Joko setelah peringatan risiko. Yang gratis dan code-render didahulukan; generate berbayar per klip dihindari. Lisensi dicatat apa adanya dari catatan kita.</p>
@@ -311,6 +328,7 @@ if(best)show(best.i);});
 <tr><td>@hanhancuk</td><td>Whiteboard education satire: kanvas putih, foto tengah, kepala cut-out besar</td><td>Aktif: Nanbe AU/Norway, skill <code>hanhancuk-style</code></td><td>Jangan salin footage/wajah/suara kreator; bongkar mekanisme 3 langkah + aturan quotable + CTA beralasan.</td></tr>
 <tr><td>@hanifproduktif + @mujib.ansori</td><td>Host realistis + evidence, retensi tinggi</td><td>Arah utama @nanbe.tips, skill <code>nanbe-hanif-longform</code></td><td>Storyboard + sampel dulu, evidence sumber resmi, VO Zonos male-2, QC per frame.</td></tr>
 <tr><td>@sharriffajar — <a href="https://www.threads.com/@sharriffajar/post/Dg5eN2okzb3">Threads</a></td><td>Short 3D low-poly sinematik CPU + rustren</td><td>Repo dites, adopsi menunggu verdict</td><td>Three.js worker paralel + rustren compositing/cache; lihat katalog B.</td></tr>
+<tr><td>@haventdiary — <a href="https://www.threads.com/@haventdiary/post/DhDzWvaE7p4">Threads</a></td><td>Diorama clay/Pixar mesin sortir uang, formula angka, tabung persen</td><td>Style baru: <b>Diorama Clay 3D Mesin Uang</b> (dugaan AI-generated)</td><td>Keyframe diorama terkunci → image-to-video atau code motion koin/kamera → VO cepat + subtitle frasa. Lihat koleksinya di atas.</td></tr>
 <tr><td>@taofik.ab — <a href="https://www.threads.com/@taofik.ab/post/DgZp21Rk_uH">Threads</a></td><td>Klaim blok region Muse</td><td><b>Ditolak sarannya</b>: jangan unlink FB, jangan VPN</td><td>Bukan style; dicatat supaya tidak diulang. Batas kita kuota mingguan, bukan blok region.</td></tr>
 </table>
 <p class="mut">Belum masuk katalog: repo yang baru disebut sekali tanpa catatan uji, dan style yang verdict-nya belum keluar. Tambahkan ke sini begitu lolos sampel, lengkap lisensi dan status ujinya.</p>
