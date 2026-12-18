@@ -1,6 +1,6 @@
 # Video Style — Library Style Video
 
-Library style video dan cara bikinnya pakai Muse, supaya gampang generate ulang. Koleksi: Podcast Style (voice-first motion typography) dan Peta style @nanbe.tips.
+Library style video dan cara bikinnya pakai Muse, supaya gampang generate ulang. Koleksi: Podcast Style, Peta style @nanbe.tips, dan Style Dongeng.
 
 **Live site:** https://dwijokosusilo777-ai.github.io/video-style/
 
@@ -30,3 +30,11 @@ Sembilan style dibongkar cara generate-nya di situs: template slideshow, model H
 ## Katalog repo GitHub & referensi Threads
 
 Situs memuat katalog repo yang sering dibagikan Joko (Cinetic, RobustVideoMatting, Lemo-Opuscar 99 style, Earshot, Remotion, muse-video skills, MoneyPrinterTurbo, HyperFrames, OpenMontage, VideoLingo, explainer-video, rustren, fframes, cpp-3d-styles, papercraft, OpenHiggsfield parkir) dan referensi kreator Threads/Instagram (Dahlia @yaudahadudu, @monzarworld, @paskoboy, @ai.withphil, @framelab_aistudio, @hanhancuk, @hanifproduktif, @sharriffajar), lengkap lisensi, status terpasang/teruji/belum teruji/ditolak, dan cara pakai pakai Muse. Repo eksternal baru tidak dijalankan tanpa izin eksplisit Joko setelah peringatan risiko.
+
+## Koleksi: Style Dongeng
+
+Pop-Up Fairy Tales World (@WorldPopUpFairyTales), bukan made-for-kids, narasi English asli untuk auto-dub ±20 bahasa, badge negara + bendera tiap episode, teks bakar minimal. Empat style di situs: pop-up fine-art (Rapunzel v7 published https://youtu.be/-JUZTwRIUbU 9:12, dub Indonesia, belum monetisasi), framelab antique collage stop-motion (Cinderella v7 menunggu verdict Joko, belum upload; karakter dan objek bergerak, parallax + lipatan kumal), papercraft tilt-shift karakter realistis (eksperimen, verdict pending), Three.js true-3D pop-up (sampel perbandingan 12 dtk). Aturan QC: per frame vs narasi, gambar selalu baru, identitas terkunci, cut-out bersih, wajah tidak pernah tertutup, lipatan engsel + bayangan terlihat, label AI; QC internal bukan pengganti verdict visual Joko.
+
+## Cek live Instagram + Threads @nanbe.tips
+
+24 Reel IG terakhir: 20 template photorealistic cat-host, 2 scene typography avatar saja (petir 3.566 views, wajan 63K outlier), 1 proof footage, 1 drakor hook. Tidak ada carousel/webtoon/Dahlia/paper-art di 24 terakhir. Durasi Reel tidak tampil di web saat dicek. Threads 24 post terakhir: 23 quote+tip teks pendek batch terjadwal, 1 original, engagement sendiri hampir nol.
