@@ -64,13 +64,17 @@ var STYLES=[
 {name:"6 · Dahlia painterly + Wan",status:"Eksperimen",lat:-6,lon:-75,recipe:"Keyframe painterly identitas terkunci, lalu Wan image-to-video klip pendek, QC drift wajah.",img:"assets/nanbe-dahlia.jpg"},
 {name:"7 · Paper-art / duel diorama",status:"Ditolak: karakter boneka",lat:14,lon:-105,recipe:"Duel kode miniatur tilt-shift. Berhenti: tanpa doll/felt/plush/chibi, pakai proporsi dewasa atau host realistis.",img:"assets/nanbe-v4-storyboard.jpg"},
 {name:"8 · Explainer insert",status:"Eksperimen lolos tes",lat:48,lon:-10,recipe:"Insert motion template 2D ±12 detik di dalam video host, suara Zonos male-2, atribusi dipertahankan.",img:"assets/rvm-contact.jpg"},
-{name:"9 · Talking head + typography",status:"Sampel · cikal bakal proof",lat:-34,lon:25,recipe:"Host realistis statis + tipografi motion mengikuti beat Zonos, 60 detik, lalu disederhanakan jadi proof harian.",img:"assets/nanbe-v3-sheet.jpg"}
+{name:"9 · Talking head + typography",status:"Sampel · cikal bakal proof",lat:-34,lon:25,recipe:"Host realistis statis + tipografi motion mengikuti beat Zonos, 60 detik, lalu disederhanakan jadi proof harian.",img:"assets/nanbe-v3-sheet.jpg"},
+{name:"Katalog A · Repo terpasang + teruji",status:"Katalog GitHub/Threads",lat:36,lon:-140,recipe:"Cinetic, RobustVideoMatting, Lemo-Opuscar, Earshot, Remotion, muse-video skills, MoneyPrinterTurbo. Klik tombol katalog untuk tabel lengkap lisensi dan cara pakai.",img:"assets/rvm-contact.jpg",link:"#katalog"},
+{name:"Katalog B · Terpasang sebagian",status:"Katalog GitHub/Threads",lat:-18,lon:-160,recipe:"OpenMontage, VideoLingo, explainer-video, rustren, fframes. Sebagian belum teruji produksi, tandanya jujur di tabel katalog.",img:"assets/sample-contact.jpg",link:"#katalog"},
+{name:"Katalog C · Eksperimen / ditolak / parkir",status:"Katalog GitHub/Threads",lat:58,lon:150,recipe:"cpp-3d-styles ditolak boneka, papercraft lambat, OpenHiggsfield parkir berbayar. Dicatat supaya tidak diulang.",img:"assets/nanbe-v4-storyboard.jpg",link:"#katalog"},
+{name:"Katalog D · Referensi kreator Threads",status:"Katalog GitHub/Threads",lat:-40,lon:-40,recipe:"Dahlia @yaudahadudu, paper-craft @monzarworld, rustren @sharriffajar. Referensi yang Joko bagikan, dibongkar cara bikinnya.",img:"assets/nanbe-dahlia.jpg",link:"#katalog"}
 ];
 var card=document.getElementById('globeCard'),list=document.getElementById('globeList'),cv=document.getElementById('globe');
 var current=0;
 function show(i){current=i;var s=STYLES[i];
 var media=s.yt?'<div class="frame"><iframe src="https://www.youtube.com/embed/'+s.yt+'" title="'+s.name+'" allowfullscreen loading="lazy"></iframe></div>':'<img src="'+s.img+'" alt="'+s.name+'">';
-card.innerHTML=media+'<h3>'+s.name+'</h3><p><span class="tag">'+s.status+'</span></p><p class="mut">'+s.recipe+'</p>';
+card.innerHTML=media+'<h3>'+s.name+'</h3><p><span class="tag">'+s.status+'</span></p><p class="mut">'+s.recipe+'</p>'+(s.link?'<p><a href="'+s.link+'">Buka katalog lengkap</a></p>':'');
 Array.prototype.forEach.call(list.children,function(b,j){b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i?'true':'false');});}
 STYLES.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=s.name;b.onclick=function(){show(i);};list.appendChild(b);});
 show(0);
@@ -195,7 +199,7 @@ if(best)show(best.i);});
 </div>
 <div class="rule red"><b>Aturan lintas style:</b> hook kuat, situasi realistis, tindakan praktis; storyboard+sampel dulu; label AI selalu; published≠scheduled≠draft≠monetised; keputusan @nanbe.tips di Gemini, slot dulu, tanpa duplikat; sumber resmi per klaim, narator bukan ahli.</div>
 
-<h2>Katalog repo GitHub &amp; referensi <em>Threads</em></h2>
+<h2 id="katalog">Katalog repo GitHub &amp; referensi <em>Threads</em></h2>
 <p class="lead">Repo dan referensi kreator yang sering dibagikan Joko ke chat ini, dikumpulkan supaya instruksi berikutnya cukup sebut namanya. Status dibaca dari catatan produksi kita per 18 Des 2026: <b>terpasang + teruji</b> berarti sudah jalan di mesin ini, <b>belum teruji</b> berarti baru dibaca/diclone, <b>ditolak/parkir</b> berarti sudah diputuskan tidak dipakai.</p>
 <p class="mut"><b>Aturan pakai:</b> repo eksternal baru tidak diinstall/dijalankan tanpa izin eksplisit Joko setelah peringatan risiko. Yang gratis dan code-render didahulukan; generate berbayar per klip dihindari. Lisensi dicatat apa adanya dari catatan kita.</p>
 
