@@ -41,7 +41,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:24px;color:v
 </style></head><body><div class="wrap">
 <header><div class="kick">Shortform Clips · Style Reference</div>
 <h1>Video <em>style</em></h1>
-<p class="lead">Library style video dan cara bikinnya pakai Muse — dikumpulkan supaya gampang generate ulang. Tiap koleksi berisi aturan terkunci, contoh nyata, dan resep produksinya. Koleksi saat ini: <b>Podcast Style</b>, <b>Peta style @nanbe.tips</b>, <b>Style Dongeng</b>, dan <b>Diorama Clay 3D Mesin Uang</b>.</p>
+<p class="lead">Library style video dan cara bikinnya pakai Muse — dikumpulkan supaya gampang generate ulang. Tiap koleksi berisi aturan terkunci, contoh nyata, dan resep produksinya. Koleksi saat ini: <b>Podcast Style</b>, <b>Peta style @nanbe.tips</b>, <b>Style Dongeng</b>, <b>Diorama Clay 3D Mesin Uang</b>, dan <b>Flat Vector Code-Render Fakta Unik</b>.</p>
 <p><span class="tag">Voice-first</span><span class="tag">No small subtitles</span><span class="tag">RVM cutout</span><span class="tag">Cinetic per segment</span><span class="tag">−14 LUFS</span></p></header>
 
 <h2 id="cheat-sheet">Cheat sheet <em>instruksi</em></h2>
@@ -57,6 +57,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:24px;color:v
 <tr><td>“Buat pakai <b>pop-up fine-art dongeng</b>, ceritanya …”</td><td>Gaya Rapunzel yang sudah publish, narasi English untuk auto-dub, teks bakar minimal, QC per-frame, verdict Joko sebelum upload.</td></tr>
 <tr><td>“Buat pakai <b>framelab dongeng</b>, ceritanya …”</td><td>Antique collage stop-motion, karakter dan objek bergerak, parallax + lipatan kumal; Cinderella v7 masih menunggu verdict.</td></tr>
 <tr><td>“Buat pakai <b>Diorama Clay 3D Mesin Uang</b>, topiknya …”</td><td>Satu diorama clay/Pixar terang vertikal ±50 detik, pasangan chibi di mesin sortir uang, papan formula angka, corong + tabung kaca berlabel persen, koin emas mengalir, subtitle bakar frasa per frasa, ending reframe + CTA diskusi + slogan loop.</td></tr>
+<tr><td>“Buat pakai <b>Flat Vector Code-Render Fakta Unik</b>, topiknya …”</td><td>Landscape 16:9 flat vector paper-cut grainy teal/oranye/merah/ungu, satu adegan kode dirender frame demi frame (bukan AI video generator), kamera zoom-out reveal, subtitle serif bold putih outline hitam frasa per frasa.</td></tr>
 <tr><td>“Pakai <b>repo …</b> dari katalog”</td><td>Cek statusnya dulu di katalog A–D: teruji, sebagian, atau parkir/ditolak. Repo eksternal baru tidak dijalankan tanpa izin eksplisit Joko setelah peringatan risiko.</td></tr></table>
 <div class="rule red"><b>Yang jangan dipakai lagi:</b> paper-art/duel diorama versi boneka — ditolak (“karakternya masih boneka”). Dahlia painterly dan explainer insert — eksperimen, belum jadi jalur produksi. Papercraft tilt-shift dan Three.js dongeng — sampel perbandingan, verdict pending, jangan ganti pipeline utama.</div>
 <div class="rule"><b>Aturan yang selalu ikut:</b> label AI di media sintetis, kredit footage di layar/deskripsi, QC internal bukan pengganti verdict Joko untuk format baru dan dongeng, dan untuk @nanbe.tips keputusan posting lewat Gemini di Command Center.</div>
@@ -92,6 +93,7 @@ var STYLES=[
 {name:"Dongeng · Papercraft tilt-shift",status:"Eksperimen · verdict pending",lat:-8,lon:112,recipe:"Karakter realistis di dalam set papercraft tilt-shift. Sampel Rapunzel 7,17 dtk landscape + portrait. Jangan ganti pipeline utama sebelum Joko menilai.",img:"assets/dongeng-papercraft.png",link:"#dongeng"},
 {name:"Diorama Clay 3D Mesin Uang",status:"Referensi Threads · dugaan AI-generated",lat:-6,lon:107,recipe:"Vertikal 9:16 ±50 dtk, satu diorama clay/Pixar terang, pasangan chibi di mesin sortir uang, papan 1 ATAP 2 GAJI 3 REKENING, corong 12 JT, tiga tabung kaca berlabel persen, koin emas mengalir, kamera push-in/pan/tilt, subtitle bakar frasa per frasa.",img:"assets/sample-contact.jpg",link:"#diorama-clay"},
 {name:"Dongeng · Three.js true-3D pop-up",status:"Sampel perbandingan",lat:37,lon:-122,recipe:"Pop-up 3D beneran di Three.js, sampel 12 dtk render ±10 menit, episode 9 menit estimasi 7–8 jam. Lipatan kurang kumal dibanding framelab.",img:"assets/dongeng-threejs.jpg",link:"#dongeng"}
+{name:"Flat Vector Code-Render Fakta Unik",status:"Sampel 5 dtk code render lolos QC",lat:-4,lon:23,recipe:"Landscape 16:9 flat vector paper-cut grainy teal/oranye/merah/ungu. Pembuka dua perempuan bertukar ikan di atas empat keranjang identik, kamera zoom-out reveal kandang kambing, tenda, anak berlari, ayam, lalu lambung tongkang di air. Subtitle serif bold putih outline hitam bawah tengah. Render kode murni, bukan AI video generator.",img:"assets/kongo-contact.jpg",link:"#flat-vector-kongo"},
 ];
 var card=document.getElementById('globeCard'),list=document.getElementById('globeList'),cv=document.getElementById('globe');
 var current=0;
@@ -283,6 +285,22 @@ if(best)show(best.i);});
 <tr><td>3 · Suara + subtitle</td><td>VO Indonesia cepat, naskah mengikuti struktur hook formula → alokasi → reframe → CTA diskusi malam ini → slogan loop. Subtitle bakar frasa per frasa, sinkron kata yang diucapkan, tidak menutupi papan judul dan label tabung.</td></tr>
 <tr><td>4 · QC sebelum tampil</td><td>Per frame: teks label (papan formula, corong, persen tabung) terbaca dan <b>tidak tertutup</b> subtitle/koin/kamera, wajah pasangan tidak tertutup, koin mengalir tanpa putus, slogan akhir menyambung ke hook. Label AI content di media sintetis.</td></tr></table>
 <div class="rule"><b>Kalimat instruksi:</b> “Buat pakai <b>Diorama Clay 3D Mesin Uang</b>, topiknya …” — nominal corong, formula papan, dan persen tabung diganti sesuai topik, set dioramanya tetap satu.</div>
+
+<h2 id="flat-vector-kongo">Koleksi: Flat Vector Code-Render <em>Fakta Unik</em></h2>
+<p class="lead">Style dari Threads <a href="https://www.threads.com/@siryanzz/post/DhFJN_hAQdI">@siryanzz</a> (kota terapung Sungai Kongo), ditambahkan 18 Des 2026 atas instruksi Joko. Klaim pembuatnya: dibuat lewat Codex, satu prompt, <b>tanpa AI video generator</b>. Sampel replikasi kita 5 detik sudah dibuat dengan code render murni (PIL frame demi frame → FFmpeg, tanpa model generate) dan lolos QC frame: <code>video-style-sampel-kongo-5s.mp4</code> 1920×1080, 30fps, tepat 5,000 detik.</p>
+<p><img src="assets/kongo-contact.jpg" alt="Contact sheet sampel Flat Vector Code-Render Fakta Unik: dua perempuan bertukar ikan, zoom-out reveal tongkang kota terapung" style="max-width:100%;border-radius:14px"></p>
+<div class="grid">
+<div class="card"><h3>Ciri visual terkunci</h3><p>Landscape <b>16:9</b>, <b>flat vector paper-cut</b> dengan tekstur <b>grainy</b> halus di seluruh frame. Palet terkunci <b>teal, oranye, merah, ungu</b> + krem. Bentuk sederhana geometris, tanpa gradien fotorealistik, siluet bukit ungu dan palem di belakang.</p></div>
+<div class="card"><h3>Adegan pembuka + reveal</h3><p>Dibuka rapat pada <b>dua perempuan bertukar ikan di atas empat keranjang identik</b>. Kamera <b>zoom-out</b> perlahan mengungkap <b>kandang kambing, tenda, anak berlari, ayam</b>, lalu <b>lambung tongkang di air</b> — reveal-nya yang menjual fakta uniknya: ini bukan pasar, ini kota terapung.</p></div>
+<div class="card"><h3>Teks dan gerak</h3><p>Subtitle <b>serif bold putih outline hitam, bawah tengah</b>, berganti frasa per frasa mengikuti narasi Indonesia. Gerak ambien kecil terus jalan: ikan berpindah tangan, anak berlari, ayam mematuk, kambing mengangguk, gelombang air bergeser — adegannya satu, kameranya yang bercerita.</p></div>
+</div>
+<h3>Cara bikin pakai Muse</h3>
+<table><tr><th>Langkah</th><th>Caranya</th></tr>
+<tr><td>1 · Tulis scene sebagai kode</td><td>Satu canvas dunia besar (sampel kita 3840×2160) digambar vektor datar per elemen: langit teal berlapis, matahari oranye, bukit ungu, tongkang, tenda, kandang kambing, tokoh, keranjang identik. Palet dikunci di awal, grain ditambah sebagai overlay noise tipis.</td></tr>
+<tr><td>2 · Kamera zoom-out</td><td>Render frame dengan crop yang membesar ease-out dari adegan pembuka ke seluruh dunia. Reveal berurutan: tokoh dulu, lalu kandang/tenda/anak/ayam, terakhir lambung tongkang dan air.</td></tr>
+<tr><td>3 · Gerak ambien + subtitle</td><td>Animasi prosedural kecil per frame (ikan melengkung antar tangan, lari anak, gelombang), subtitle serif bold putih outline hitam bawah tengah berganti per frasa narasi. Tanpa AI video generator, tanpa generate model.</td></tr>
+<tr><td>4 · Render + QC</td><td>Frame dirender 1920×1080 30fps lalu di-encode FFmpeg H.264. QC contact sheet: empat keranjang identik terbaca, reveal lengkap, subtitle tidak tertutup, palet konsisten. Label AI content bila narasi/suara sintetis dipakai.</td></tr></table>
+<div class="rule"><b>Kalimat instruksi:</b> “Buat pakai <b>Flat Vector Code-Render Fakta Unik</b>, topiknya …” — fakta uniknya diganti, bahasa visualnya tetap: paper-cut grainy, zoom-out reveal, subtitle serif.</div>
 
 <h2 id="katalog">Katalog repo GitHub &amp; referensi <em>Threads</em></h2>
 <p class="lead">Repo dan referensi kreator yang sering dibagikan Joko ke chat ini, dikumpulkan supaya instruksi berikutnya cukup sebut namanya. Status dibaca dari catatan produksi kita per 18 Des 2026: <b>terpasang + teruji</b> berarti sudah jalan di mesin ini, <b>belum teruji</b> berarti baru dibaca/diclone, <b>ditolak/parkir</b> berarti sudah diputuskan tidak dipakai.</p>
