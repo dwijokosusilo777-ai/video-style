@@ -26,3 +26,7 @@ Concept samples with AI-assisted visuals and AI-generated voiceover. B-roll: Fre
 ## Peta style @nanbe.tips
 
 Sembilan style dibongkar cara generate-nya di situs: template slideshow, model Hanif, proof harian, carousel, webtoon long-form, Dahlia painterly, paper-art/duel (ditolak boneka), explainer insert, talking head + typography. Sebagian konten diproduksi Gemini; situs menandai mana terbukti dari file/prompt kita, mana disimpulkan dari hasil akhir.
+
+## Katalog repo GitHub & referensi Threads
+
+Situs memuat katalog repo yang sering dibagikan Joko (Cinetic, RobustVideoMatting, Lemo-Opuscar 99 style, Earshot, Remotion, muse-video skills, MoneyPrinterTurbo, HyperFrames, OpenMontage, VideoLingo, explainer-video, rustren, fframes, cpp-3d-styles, papercraft, OpenHiggsfield parkir) dan referensi kreator Threads/Instagram (Dahlia @yaudahadudu, @monzarworld, @paskoboy, @ai.withphil, @framelab_aistudio, @hanhancuk, @hanifproduktif, @sharriffajar), lengkap lisensi, status terpasang/teruji/belum teruji/ditolak, dan cara pakai pakai Muse. Repo eksternal baru tidak dijalankan tanpa izin eksplisit Joko setelah peringatan risiko.

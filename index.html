@@ -27,12 +27,93 @@ h2 em{font-family:"Playfair Display",serif;text-transform:none;color:var(--acc)}
 .frame iframe{width:100%;height:100%;border:0}
 table{width:100%;border-collapse:collapse;margin-top:18px}td,th{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:top}th{color:var(--acc);text-transform:uppercase;font-size:12px;letter-spacing:.15em}
 .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:3px;font-size:13px}
+.globe-wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start;margin-top:20px}
+.globe-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;overflow:hidden}
+.globe-box canvas{max-width:100%;height:auto;touch-action:none;cursor:grab}
+.globe-hint{color:var(--mut);font-size:13px;margin:6px 0 0}
+.globe-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.globe-card h3{margin:14px 0 6px}
+.globe-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.globe-list button{min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 14px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}
+.globe-list button.on{background:var(--acc);color:#111;border-color:var(--acc)}
+@media(max-width:760px){.globe-wrap{grid-template-columns:1fr}.globe-list button{flex:1 1 46%}}
 footer{border-top:1px solid var(--line);margin-top:72px;padding-top:24px;color:var(--mut);font-size:14px}
 </style></head><body><div class="wrap">
 <header><div class="kick">Shortform Clips · Style Reference</div>
 <h1>Video <em>style</em></h1>
 <p class="lead">Library style video dan cara bikinnya pakai Muse — dikumpulkan supaya gampang generate ulang. Tiap koleksi berisi aturan terkunci, contoh nyata, dan resep produksinya. Koleksi saat ini: <b>Podcast Style</b> dan <b>Peta style @nanbe.tips</b>.</p>
 <p><span class="tag">Voice-first</span><span class="tag">No small subtitles</span><span class="tag">RVM cutout</span><span class="tag">Cinetic per segment</span><span class="tag">−14 LUFS</span></p></header>
+
+<h2>Globe <em>style</em></h2>
+<p class="mut">Putar globe-nya, ketuk penanda untuk membuka kartu style dan klipnya. Di HP, daftar di bawah globe selalu bisa dipakai kalau canvas tidak jalan.</p>
+<div class="globe-wrap">
+<div class="globe-box"><canvas id="globe" aria-label="Globe interaktif style video"></canvas><p class="globe-hint">Geser untuk memutar · ketuk penanda kuning</p></div>
+<aside class="globe-card" id="globeCard" aria-live="polite"></aside>
+</div>
+<div class="globe-list" id="globeList" aria-label="Daftar style"></div>
+<script>
+(function(){
+var STYLES=[
+{name:"Podcast Style — Flagship 24 detik",status:"Aktif · lolos verdict",lat:18,lon:-30,recipe:"Suara dulu (Mako), video mengikuti suara, tipografi besar edgy, tanpa subtitle kecil, cutout RobustVideoMatting, −14 LUFS.",yt:"XI62ni3Wz8E",img:"assets/flagship-thumb.jpg"},
+{name:"Long Podcast — Cinetic per segmen",status:"Aktif · live YouTube",lat:32,lon:20,recipe:"Lima segmen Cinetic disambung satu strip waveform: hook, story arc, pattern interrupt, captions bergerak, audio + CTA.",yt:"qSOhpCmu1kI",img:"assets/longpod-thumb.jpg"},
+{name:"1 · Template slideshow @nanbe.tips",status:"Aktif",lat:-12,lon:55,recipe:"Slideshow fotorealistik + overlay 6 segmen, headline dua warna, caption kata aktif pink, TTS Ardi, render 1080×1920.",img:"assets/nanbe-v3-sheet.jpg"},
+{name:"2 · Model Hanif",status:"Aktif · arah utama",lat:8,lon:95,recipe:"Host realistis Pak Nanbe/Bu Tenma + evidence nyata, VO Zonos male-2, storyboard dan sampel dulu, QC per frame.",img:"assets/nanbe-v3-sheet.jpg"},
+{name:"3 · Proof harian",status:"Aktif · selipan harian",lat:-22,lon:120,recipe:"Footage berkredit full-screen + lingkaran Pak Nanbe + lower-third berita TV, tepat 60 detik, paket ke Gemini.",img:"assets/longpod-contact.jpg"},
+{name:"4 · Carousel edukasi",status:"Aktif harian",lat:24,lon:140,recipe:"Hook slide pertama, poin per slide, penutup simpan-bagikan. Materi final Gemini diupload persis, cek slot dulu.",img:"assets/sample-contact.jpg"},
+{name:"5 · Webtoon long-form",status:"Aktif YouTube",lat:42,lon:80,recipe:"Slate gelap, kartu dokumen kaca, highlighter kuning, naskah 1.800–2.100 kata, edge-tts per segmen, HyperFrames.",img:"assets/sample-contact.jpg"},
+{name:"6 · Dahlia painterly + Wan",status:"Eksperimen",lat:-6,lon:-75,recipe:"Keyframe painterly identitas terkunci, lalu Wan image-to-video klip pendek, QC drift wajah.",img:"assets/nanbe-dahlia.jpg"},
+{name:"7 · Paper-art / duel diorama",status:"Ditolak: karakter boneka",lat:14,lon:-105,recipe:"Duel kode miniatur tilt-shift. Berhenti: tanpa doll/felt/plush/chibi, pakai proporsi dewasa atau host realistis.",img:"assets/nanbe-v4-storyboard.jpg"},
+{name:"8 · Explainer insert",status:"Eksperimen lolos tes",lat:48,lon:-10,recipe:"Insert motion template 2D ±12 detik di dalam video host, suara Zonos male-2, atribusi dipertahankan.",img:"assets/rvm-contact.jpg"},
+{name:"9 · Talking head + typography",status:"Sampel · cikal bakal proof",lat:-34,lon:25,recipe:"Host realistis statis + tipografi motion mengikuti beat Zonos, 60 detik, lalu disederhanakan jadi proof harian.",img:"assets/nanbe-v3-sheet.jpg"}
+];
+var card=document.getElementById('globeCard'),list=document.getElementById('globeList'),cv=document.getElementById('globe');
+var current=0;
+function show(i){current=i;var s=STYLES[i];
+var media=s.yt?'<div class="frame"><iframe src="https://www.youtube.com/embed/'+s.yt+'" title="'+s.name+'" allowfullscreen loading="lazy"></iframe></div>':'<img src="'+s.img+'" alt="'+s.name+'">';
+card.innerHTML=media+'<h3>'+s.name+'</h3><p><span class="tag">'+s.status+'</span></p><p class="mut">'+s.recipe+'</p>';
+Array.prototype.forEach.call(list.children,function(b,j){b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i?'true':'false');});}
+STYLES.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.textContent=s.name;b.onclick=function(){show(i);};list.appendChild(b);});
+show(0);
+var ctx=null;try{ctx=cv.getContext('2d');}catch(e){}
+if(!ctx){cv.parentNode.style.display='none';return;}
+var rot=-0.4,tilt=0.35,drag=null,moved=0,pts=[];
+function proj(lat,lon,R,cx,cy){var la=lat*Math.PI/180,lo=lon*Math.PI/180+rot;
+var x=Math.cos(la)*Math.sin(lo),y=Math.sin(la),z=Math.cos(la)*Math.cos(lo);
+var y2=y*Math.cos(tilt)-z*Math.sin(tilt),z2=y*Math.sin(tilt)+z*Math.cos(tilt);
+return{x:cx+x*R,y:cy-y2*R,z:z2};}
+function draw(){var box=cv.parentNode.getBoundingClientRect(),S=Math.min(box.width,520);
+var dpr=window.devicePixelRatio||1;cv.width=S*dpr;cv.height=S*dpr;cv.style.width=S+'px';cv.style.height=S+'px';
+ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,S,S);
+var cx=S/2,cy=S/2,R=S*0.42;
+var g=ctx.createRadialGradient(cx-R*0.4,cy-R*0.4,R*0.1,cx,cy,R);
+g.addColorStop(0,'#2b3a55');g.addColorStop(1,'#101623');
+ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fillStyle=g;ctx.fill();
+ctx.strokeStyle='rgba(255,212,0,.35)';ctx.lineWidth=1.5;ctx.stroke();
+ctx.fillStyle='rgba(180,205,255,.55)';
+for(var lat=-75;lat<=75;lat+=7.5){for(var lon=-180;lon<180;lon+=7.5){
+var p=proj(lat,lon,R,cx,cy);if(p.z>0.08){ctx.beginPath();ctx.arc(p.x,p.y,1.3,0,7);ctx.fill();}}}
+ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=1;
+for(var la2=-60;la2<=60;la2+=30){ctx.beginPath();for(var lo2=-180;lo2<=180;lo2+=4){var q=proj(la2,lo2,R,cx,cy);if(q.z>0){if(lo2===-180)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);}}ctx.stroke();}
+pts=STYLES.map(function(s,i){var p=proj(s.lat,s.lon,R,cx,cy);p.i=i;return p;});
+pts.filter(function(p){return p.z>0.05;}).forEach(function(p){
+ctx.beginPath();ctx.arc(p.x,p.y,p.i===current?11:8,0,7);
+ctx.fillStyle=p.i===current?'#ff3b30':'#ffd400';ctx.fill();
+ctx.lineWidth=2;ctx.strokeStyle='#0d0d0f';ctx.stroke();
+ctx.fillStyle='#0d0d0f';ctx.font='800 10px Inter,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ctx.fillText(String(p.i+1),p.x,p.y);});}
+function loop(){if(!drag)rot+=0.0016;draw();requestAnimationFrame(loop);}
+loop();window.addEventListener('resize',draw);
+function pos(e){var r=cv.getBoundingClientRect();var t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top};}
+cv.addEventListener('pointerdown',function(e){drag=pos(e);moved=0;cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',function(e){if(!drag)return;var p=pos(e);
+moved+=Math.abs(p.x-drag.x)+Math.abs(p.y-drag.y);rot+=(p.x-drag.x)*0.008;
+tilt=Math.max(-1,Math.min(1,tilt+(p.y-drag.y)*0.005));drag=p;});
+cv.addEventListener('pointerup',function(e){var p=pos(e);drag=null;if(moved>8)return;
+var best=null,bd=34;pts.forEach(function(q){if(q.z<=0.05)return;
+var d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;best=q;}});
+if(best)show(best.i);});
+})();
+</script>
 
 <h2>Koleksi: Podcast <em>style</em></h2>
 <p class="mut">Voice first. Big type that performs. Clean cutouts, text behind the subject, and a Cinetic segment system for long-form. Every rule below was approved against a real rendered sample.</p>
@@ -113,6 +194,54 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:24px;color:v
 <div class="card"><h3>9 · Talking head + typography</h3><img src="assets/nanbe-v3-sheet.jpg" alt="Sheet style v3"><p><b>Visual:</b> host realistis statis tanpa lip-sync (dicatat jujur) + tipografi motion + retensi Hanif, 60 dtk.</p><p><b>Generate:</b> foto host statis → tipografi mengikuti beat Zonos → disederhanakan jadi proof harian.</p></div>
 </div>
 <div class="rule red"><b>Aturan lintas style:</b> hook kuat, situasi realistis, tindakan praktis; storyboard+sampel dulu; label AI selalu; published≠scheduled≠draft≠monetised; keputusan @nanbe.tips di Gemini, slot dulu, tanpa duplikat; sumber resmi per klaim, narator bukan ahli.</div>
+
+<h2>Katalog repo GitHub &amp; referensi <em>Threads</em></h2>
+<p class="lead">Repo dan referensi kreator yang sering dibagikan Joko ke chat ini, dikumpulkan supaya instruksi berikutnya cukup sebut namanya. Status dibaca dari catatan produksi kita per 18 Des 2026: <b>terpasang + teruji</b> berarti sudah jalan di mesin ini, <b>belum teruji</b> berarti baru dibaca/diclone, <b>ditolak/parkir</b> berarti sudah diputuskan tidak dipakai.</p>
+<p class="mut"><b>Aturan pakai:</b> repo eksternal baru tidak diinstall/dijalankan tanpa izin eksplisit Joko setelah peringatan risiko. Yang gratis dan code-render didahulukan; generate berbayar per klip dihindari. Lisensi dicatat apa adanya dari catatan kita.</p>
+
+<h3>A · Terpasang + teruji di mesin ini</h3>
+<table><tr><th>Repo / style</th><th>Lisensi</th><th>Dipakai buat</th><th>Cara pakai pakai Muse</th></tr>
+<tr><td><a href="https://github.com/Leonxlnx/cinetic">Cinetic</a> (Leonxlnx/cinetic)</td><td>MIT</td><td>Podcast Style long-form: film pendek 16–38 dtk per segmen</td><td>Skill <code>cinetic-studio</code> terpasang. Sebut “pakai Cinetic per segmen”, suara dulu, satu segmen 60–90 dtk, verdict sampel sebelum render penuh.</td></tr>
+<tr><td><a href="https://github.com/PeterL1n/RobustVideoMatting">RobustVideoMatting</a> (PeterL1n)</td><td>GPL-3.0</td><td>Cutout orang bersih, teks di belakang subjek (sandwich)</td><td>Model ONNX MobileNetv3 di <code>~/workspace/rvm-test/</code>, tanpa torch. Pengganti u2net: flicker tepi 2,2–2,7× lebih stabil. Sebut “cutout RVM”.</td></tr>
+<tr><td><a href="https://github.com/lemomo-ai/lemo-opuscar">Lemo-Opuscar</a> — 99 style film kode</td><td>Kode MIT; docs CC BY-NC 4.0 + izin film sendiri</td><td>99 style film/animasi kode (15 kategori), insert explainer</td><td>Library <code>~/workspace/video-studio/lemo-opuscar</code>, skill <code>lemo-opuscar</code>. Sebut nama stylenya, mis. paper-popup; smoke test lulus, film penuh belum teruji kualitas artistiknya.</td></tr>
+<tr><td><a href="https://github.com/Leonxlnx/earshot">Earshot</a> (Leonxlnx/earshot)</td><td>MIT</td><td>SFX/foley/ambience dari kode + “mendengar” audio</td><td>Skill <code>earshot</code> + <code>real-sound</code>; CLI lewat venv <code>~/workspace/video-studio/earshot/.venv/bin/earshot</code> (tidak di PATH). Smoke test SFX/describe/match lulus.</td></tr>
+<tr><td>Remotion + <a href="https://github.com/remotion-dev/skills">remotion-dev/skills</a></td><td>Remotion License (gratis individu)</td><td>Motion graphics React: template, tutorial, caption</td><td>Project <code>~/workspace/video-studio/remotion-project</code>, 14 skill <code>remotion-*</code> terpasang. Sebut “render Remotion”, komposisi per segmen.</td></tr>
+<tr><td><a href="https://github.com/masonmosen/muse-video-prompt-skill">muse-video-prompt-skill</a></td><td>MIT</td><td>Prompt generate video Muse + QC frame, bible karakter menang</td><td>Skill terpasang 26 Nov 2026. Dipakai tiap generate klip Nanbe; jangan janjikan face-lock.</td></tr>
+<tr><td><a href="https://github.com/LuoJiangYong/muse-video-skill">muse-video-skill</a></td><td>MIT</td><td>Perencanaan Reel kompleks saja</td><td>Versi ramping terpasang; jangan stitch Reel standar 10 dtk.</td></tr>
+<tr><td><a href="https://github.com/harry0703/MoneyPrinterTurbo">MoneyPrinterTurbo</a></td><td>MIT (catatan kita)</td><td>Generator Short otomatis: topik → naskah, footage, subtitle, BGM</td><td><code>~/workspace/money-printer-turbo</code>, WebUI/CLI terverifikasi 29 Nov 2026. Selalu set voice Edge TTS eksplisit (default Mandarin).</td></tr>
+<tr><td>HyperFrames (HTML/CSS/GSAP)</td><td>— (terverifikasi lokal 0.10.25)</td><td>Fog Cut-Out, webtoon long-form, insert Hanif</td><td>Komposisi HTML dirender per segmen, concat FFmpeg. Sampel Fog Cut-Out disetujui Joko (“Mantab”).</td></tr>
+</table>
+
+<h3>B · Terpasang sebagian / belum teruji produksi</h3>
+<table><tr><th>Repo / style</th><th>Lisensi</th><th>Status jujur</th><th>Cara pakai</th></tr>
+<tr><td><a href="https://github.com/calesthio/OpenMontage">OpenMontage</a></td><td>AGPL-3.0</td><td>Terinstall, inti terverifikasi (36 tool tanpa key, Piper TTS jalan); render video penuh <b>belum teruji</b></td><td>13 pipeline YAML di <code>~/workspace/video-studio/OpenMontage</code>. Tanpa key berbayar tidak ada generate gambar/video AI.</td></tr>
+<tr><td><a href="https://github.com/Huanshere/VideoLingo">VideoLingo</a></td><td>Apache-2.0</td><td>Terinstall, API terverifikasi; pipeline penuh <b>belum teruji</b>, bahasa input resmi belum termasuk Indonesia, terjemahan butuh LLM API key</td><td>Subtitle/dubbing. Install ulang wajib <code>TMPDIR</code> di workspace.</td></tr>
+<tr><td><a href="https://github.com/doorlessai/explainer-video">explainer-video</a> — 132 template</td><td>MIT (vox-halftone CC BY, atribusi)</td><td>Tes render insert LPG lolos (±12 dtk); belum jadi pipeline rutin</td><td>Insert explainer di dalam video host, suara tetap Zonos male-2, bukan pengganti host.</td></tr>
+<tr><td><a href="https://github.com/sharriffajar/rustren">rustren</a> (dari Threads @sharriffajar)</td><td>AGPL-3.0 / komersial</td><td>Tes render lolos (0,33 dtk/frame 1080p); adopsi <b>menunggu verdict Joko</b></td><td>Engine 2.5D JSON/HTML → MP4, cache segmen. Binary prebuilt saja, jangan curl installer.</td></tr>
+<tr><td><a href="https://github.com/dmtrKovalenko/fframes">fframes</a></td><td>MIT</td><td>Dievaluasi + rebuild 1 video disetujui 4 Des; klaim “30× Remotion” <b>belum terverifikasi</b></td><td>Render frame SVG dari Rust + Skia. Skill resmi di repo-nya.</td></tr>
+</table>
+
+<h3>C · Eksperimen, ditolak, atau parkir</h3>
+<table><tr><th>Repo / style</th><th>Lisensi</th><th>Keputusan</th><th>Pelajaran</th></tr>
+<tr><td><a href="https://github.com/petergpt/cpp-3d-styles">cpp-3d-styles</a> — 630 style 3D kode</td><td>MIT</td><td>#241 Miniature diorama dirender, lalu <b>ditolak: karakter boneka</b></td><td>Render CPU murah/unlimited, tapi tokoh tidak boleh doll/felt/plush/chibi. Globe-nya dipakai StillProblem.</td></tr>
+<tr><td><a href="https://github.com/xikhar/papercraft">xikhar/papercraft</a></td><td>MIT</td><td>Tes Rapunzel lolos mekanisme; lambat 2,6–2,8 dtk/frame</td><td>Cocok shot pop-up pendek/Reels portrait, bukan episode 9 menit.</td></tr>
+<tr><td><a href="https://github.com/wide-trace/open-higgsfield">OpenHiggsfield</a> / HappyWan</td><td>Tanpa LICENSE (catatan kita)</td><td><b>Parkir</b>: generate berbayar bring-your-own-key</td><td>Joko tetap jalur gratis code-render. Jangan top-up tanpa izin.</td></tr>
+<tr><td>CapCut Creator</td><td>—</td><td><b>Parkir</b>: template hanya aplikasi HP kreator terverifikasi</td><td>Wine/CapCut di VM render hitam, tidak layak.</td></tr>
+</table>
+
+<h3>D · Referensi kreator dari Threads / Instagram yang dibagikan Joko</h3>
+<table><tr><th>Kreator</th><th>Style</th><th>Status di library kita</th><th>Cara bikin ulang pakai Muse</th></tr>
+<tr><td>@yaudahadudu (Kukuh Arif) — “Dahlia”, <a href="https://www.threads.com/@yaudahadudu/post/DgwrVFGmPaj">Threads</a></td><td>Painterly 2D pengantin Jawa, romcom vignette + lagu</td><td>Eksperimen: keyframe Nanbe jadi, Wan image-to-video</td><td>Keyframe identitas terkunci → Wan klip pendek → QC drift. Resep kreator tidak diungkap; ini simpulan visual.</td></tr>
+<tr><td>@monzarworld — <a href="https://www.threads.com/@monzarworld/post/Dgz-4llkzsV">Threads</a></td><td>Diorama miniatur paper-craft tilt-shift</td><td>Target style duel kereta; versi kode ditolak boneka</td><td>Code gerak + AI cat warna (hybrid) atau paper-art murni; tokoh proporsi dewasa.</td></tr>
+<tr><td>@paskoboy — Three.js Godzilla</td><td>Render kode Three.js + sprite 2D, VO memimpin timing</td><td>Dibedah: render murah, refinement 3–5 jam</td><td>Tiru metodenya, bukan skalanya: template scene reusable, storyboard terkunci, render per segmen.</td></tr>
+<tr><td>@ai.withphil — Fog Cut-Out</td><td>Paper layers + kabut, parallax</td><td>Sampel HyperFrames disetujui (“Mantab”)</td><td>Aset cut-out SVG/ilustrasi → layering + gradien kabut di HyperFrames.</td></tr>
+<tr><td>@framelab_aistudio — antique-book collage</td><td>Kolase botanical buku antik, stop-motion cut-out</td><td>Arah Cinderella saat ini, menunggu verdict</td><td>Satu referensi style terkunci, suara dulu, potongan bergerak (bukan kamera saja), teks bakar minimal.</td></tr>
+<tr><td>@hanhancuk</td><td>Whiteboard education satire: kanvas putih, foto tengah, kepala cut-out besar</td><td>Aktif: Nanbe AU/Norway, skill <code>hanhancuk-style</code></td><td>Jangan salin footage/wajah/suara kreator; bongkar mekanisme 3 langkah + aturan quotable + CTA beralasan.</td></tr>
+<tr><td>@hanifproduktif + @mujib.ansori</td><td>Host realistis + evidence, retensi tinggi</td><td>Arah utama @nanbe.tips, skill <code>nanbe-hanif-longform</code></td><td>Storyboard + sampel dulu, evidence sumber resmi, VO Zonos male-2, QC per frame.</td></tr>
+<tr><td>@sharriffajar — <a href="https://www.threads.com/@sharriffajar/post/Dg5eN2okzb3">Threads</a></td><td>Short 3D low-poly sinematik CPU + rustren</td><td>Repo dites, adopsi menunggu verdict</td><td>Three.js worker paralel + rustren compositing/cache; lihat katalog B.</td></tr>
+<tr><td>@taofik.ab — <a href="https://www.threads.com/@taofik.ab/post/DgZp21Rk_uH">Threads</a></td><td>Klaim blok region Muse</td><td><b>Ditolak sarannya</b>: jangan unlink FB, jangan VPN</td><td>Bukan style; dicatat supaya tidak diulang. Batas kita kuota mingguan, bukan blok region.</td></tr>
+</table>
+<p class="mut">Belum masuk katalog: repo yang baru disebut sekali tanpa catatan uji, dan style yang verdict-nya belum keluar. Tambahkan ke sini begitu lolos sampel, lengkap lisensi dan status ujinya.</p>
 
 <footer>Shortform Clips — concept samples with AI-assisted visuals and AI-generated voiceover. B-roll credits: Freestocks, Everyday Life, Played N Faved, Cold Atmospheric Footage (CC BY); guest footage Mixkit free license. Peta style @nanbe.tips: konten sintetis berlabel AI, footage pihak ketiga berkredit.</footer>
 </div></body></html>
