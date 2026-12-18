@@ -4,6 +4,10 @@ Library style video dan cara bikinnya pakai Muse, supaya gampang generate ulang.
 
 **Live site:** https://dwijokosusilo777-ai.github.io/video-style/
 
+## Cheat sheet instruksi
+
+Di bagian atas situs: kalimat siap pakai per style ("Buat pakai Podcast Style, topiknya ...", "Buat pakai proof harian ...", "Buat pakai pop-up fine-art dongeng ..."), artinya, yang jangan dipakai lagi (duel boneka ditolak; Dahlia/explainer eksperimen; papercraft/Three.js verdict pending), dan aturan yang selalu ikut. Scene tipografi avatar saja ditandai layak dites lebih sering (2 dari 24 Reel, dua-duanya outlier: wajan 63K, petir 3.566 views), keputusan @nanbe.tips tetap lewat Gemini.
+
 ## Koleksi: Podcast Style — locked rules
 
 1. **Voice first** — Google AI Studio TTS, voice Mako, one continuous excited performance; script = big on-screen type.
